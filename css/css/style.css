@@ -1,0 +1,80 @@
+body {
+    background-color: #dedede;
+}
+
+h1 {
+    text-align: center;
+    font-family:Arial, sans-serif;
+    font-size: 32px;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+    font-family:Arial, sans-serif;
+}
+
+p {
+   font-size: 25px;
+   font-family:Arial, sans-serif;
+   text-align:center;
+}
+
+/* ------------------------------------------------------------------------- */
+/* BASE STYLES: MOBILE VIEW (Default: one horizontal div / elements stack) */
+/* ------------------------------------------------------------------------- */
+div {
+  /* Set width to nearly full (90%) to stack vertically and center it */
+  width: 90%; 
+  /* Set to block to ensure stacking (one div per row) */
+  display: block; 
+  margin: 5px auto; 
+  padding: 2px;
+}
+
+div img{
+    /* Image size for mobile view */
+    width: 150px;
+    height: 150px;
+    display:block;
+    margin:auto;
+}
+
+
+/* ========================================================================= */
+/* Query #1: Tablet View - Triggers at 772px for two horizontal divs */
+/* Divs become 45% width, images max-height 30vh. */
+/* ========================================================================= */
+@media screen and (min-width: 772px) {
+    /* Change the page layout so that divs are 45% of viewport width */
+    div {
+        width: 45%; 
+        /* CRUCIAL: Change display to inline-block to move elements side-by-side */
+        display: inline-block; 
+        vertical-align: top; 
+        margin: 1.5%; /* Adjust margin to allow two columns to fit nicely */
+    }
+
+    /* Change images to be no more 30% of viewport height */
+    div img {
+        max-height: 30vh; /* max-height using viewport height (vh) units */
+        width: auto; 
+        max-width: 100%; 
+        margin: auto;
+    }
+}
+
+/* ========================================================================= */
+/* Query #2: Large Screen View - Triggers at 998px for three horizontal divs */
+/* Divs become 30% width. */
+/* ========================================================================= */
+@media screen and (min-width: 998px) {
+    /* Change the page layout so that divs are 30% of viewport width */
+    div {
+        width: 30%; 
+        /* display: inline-block is inherited from the 772px query */
+        margin: 1.66%; /* Adjust margin slightly to ensure 3 divs fit */
+    }
+    
+    /* Image styles are inherited from the 772px query. */
+}
